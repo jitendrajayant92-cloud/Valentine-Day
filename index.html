@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pihuuuu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;-webkit-tap-highlight-color: transparent;}
+body,html{
+height:100%;overflow:hidden;color:white;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);
+background-size:400% 400%;
+animation:bg 15s infinite;
+}
+@keyframes bg{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+
+.page{position:absolute;width:100%;height:100%;display:none;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px;}
+.active{display:flex;}
+
+.glass{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+border-radius:25px;padding:28px;width:95%;max-width:420px;
+max-height: 85vh; overflow-y: auto;
+box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+h1{font-family:'Great Vibes';font-size:2.2em;margin-bottom:12px;}
+p{margin:10px 0; font-weight: 600; font-size: 0.95em;}
+input,textarea{width:100%;padding:12px;border:none;border-radius:12px;margin:8px 0; background:rgba(255,255,255,0.9); color:#333;}
+button{border:none;border-radius:30px;padding:10px 20px;margin:5px;color:white;font-weight:bold;cursor:pointer;transition:.25s}
+button:hover{transform:scale(1.05)}
+.green{background:#00c9a7}
+.red{background:#ff4b5c}
+.blue{background:#7a5cff}
+
+/* Shopping Cart Icon */
+.cart-btn {
+    position: fixed; top: 20px; right: 20px;
+    background: white; color: #ff4b5c;
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 24px; cursor: pointer; z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Slot Machine Styling */
+.slot-container { background: #1a1a1a; padding: 20px; border-radius: 15px; border: 3px solid #ffd700; margin: 15px 0; }
+.slot { font-size: 3em; color: #ffd700; font-weight: bold; letter-spacing: 5px; }
+.spins-left { font-size: 0.8em; margin-top: 5px; color: #aaa; }
+
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Memory */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.card{aspect-ratio: 1/1;background:white;color:black;border-radius:10px;display:flex;justify-content:center;align-items:center;font-size:20px;cursor:pointer;}
+.hidden{background:rgba(255,255,255,.35);color:transparent}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="cart-btn" onclick="showCart()">🛒</div>
+
+<div class="page active" id="p1" onclick="startMusic()">
+<div class="glass">
+<h1>Good Morning 🎀</h1>
+<input id="reply" placeholder="Kaisi ho?">
+<button class="green" onclick="goP2()">Continue</button>
+<p style="font-size: 0.7em; color: #fff;">(Tap anywhere to start music 🎵)</p>
+</div></div>
+
+<div class="page" id="p2">
+<div class="glass">
+<h1>Acha pihu ek 🧀 puchni thi 🤔</h1>
+<button class="green" onclick="next('p3')">Kya?</button>
+</div></div>
+
+<div class="page" id="p3">
+<div class="glass">
+<h1>Will you be my Valentine? 💐</h1>
+<button class="green" onclick="next('quiz')">Yes 😍</button>
+<button class="red" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No 😏</button>
+</div></div>
+
+<div class="page" id="quiz">
+<div class="glass">
+<h1>Answer honestly 😌</h1>
+
+<p>1) Do you love me really?</p>
+<button class="blue q-mark" onclick="correct(this, 'loveMe', 'Yes')">Yes</button>
+<button class="red" onclick="wrong()">No</button>
+
+<p>2) What do you like most about me?</p>
+<textarea id="like" placeholder="Fill answer here..."></textarea>
+
+<p>3) What is most hating thing ever about me?</p>
+<textarea id="hate" placeholder="Fill answer here..."></textarea>
+
+<p>4) Which person I love most?</p>
+<button class="blue q-mark" onclick="correct(this, 'lovedPerson', 'u (Pihu)')">u</button>
+<button class="blue" onclick="wrong()">mom</button>
+<button class="blue" onclick="wrong()">Prince</button>
+<button class="blue" onclick="wrong()">Ritu</button>
+
+<p>5) Anniversary? 🙈</p>
+<button class="blue q-mark" onclick="correct(this, 'anniversary', '12 April')">12 April</button>
+<button class="blue" onclick="wrong()">14 April</button>
+
+<p>6) Wada kr saath degi? 🤞🏻</p>
+<button class="blue q-mark" onclick="correct(this, 'wada', 'Wada Kiya🤧')">Wada Kiya🤧</button>
+<button class="blue" onclick="wrong()">nhi Krna😒</button>
+
+<button class="green" style="width:100%; margin-top:15px;" onclick="validateQuiz()">Done ✅</button>
+</div></div>
+
+<div class="page" id="memory">
+<div class="glass">
+<h1>Memory Game 🧠</h1>
+<div class="cards" id="cards"></div>
+</div></div>
+
+<div class="page" id="lottery">
+<div class="glass">
+<h1>Chocolate Lottery 🎰</h1>
+<div class="slot-container">
+    <div class="slot" id="slotNum">---</div>
+    <div class="spins-left">Spins Left: <span id="spinCount">5</span></div>
+</div>
+<button class="green" id="spinBtn" onclick="spinSlot()">Spin 🎯</button>
+<p id="winMsg" style="color:#ffd700; font-weight:bold;"></p>
+<button class="blue" id="finalNext" style="display:none;" onclick="alert('Stay with me forever! ❤️'); location.reload();">Close App</button>
+</div></div>
+
+<script>
+let cartData = {
+    responses: {},
+    prizes: []
+};
+
+let musicStarted = false;
+function startMusic() {
+    if(!musicStarted) {
+        document.getElementById('bgMusic').play();
+        musicStarted = true;
+    }
+}
+
+function next(id){
+    document.querySelector('.active').classList.remove('active');
+    document.getElementById(id).classList.add('active');
+}
+
+function goP2(){
+    let val = document.getElementById('reply').value.trim();
+    if(val==""){shake(document.getElementById('p1'));return;}
+    cartData.responses["Mood"] = val;
+    next('p2');
+}
+
+function moveNo(){
+    let btn = document.getElementById('noBtn');
+    btn.style.position="fixed";
+    btn.style.top=Math.random()*80 + 10 + "%";
+    btn.style.left=Math.random()*80 + 10 + "%";
+}
+
+let quizAns = {};
+function correct(b, key, value){
+    b.style.background="green";
+    quizAns[key] = value;
+    alert("Congratulations 🎉");
+}
+function wrong(){alert("Areee 😝");}
+
+function validateQuiz(){
+    let l = document.getElementById('like').value.trim();
+    let h = document.getElementById('hate').value.trim();
+    if(Object.keys(quizAns).length < 4 || l=="" || h==""){
+        shake(document.getElementById('quiz'));
+        alert("Please answer everything correctly! 🧐");
+        return;
+    }
+    cartData.responses = {...cartData.responses, ...quizAns, "Likes": l, "Hates": h};
+    next('memory');
+}
+
+/* MEMORY GAME */
+let emojis=['💖','🌸','🌹','🍫','✨','🍭'];
+let arr=[...emojis,...emojis].sort(()=>0.5-Math.random());
+let first=null, lock=false, matches=0;
+arr.forEach(e=>{
+    let c=document.createElement("div");
+    c.className="card hidden"; c.innerText=e;
+    c.onclick=()=>{
+        if(lock||!c.classList.contains("hidden"))return;
+        c.classList.remove("hidden");
+        if(!first)first=c;
+        else{
+            lock=true;
+            if(first.innerText==c.innerText){matches++; first=null; lock=false;}
+            else setTimeout(()=>{c.classList.add("hidden");first.classList.add("hidden");first=null;lock=false;},600);
+        }
+        if(matches==6) setTimeout(()=>next('lottery'), 500);
+    };
+    document.getElementById('cards').appendChild(c);
+});
+
+/* LOTTERY LOGIC */
+let spins = 5;
+const chocolates = ["Dairy Milk Silk 🍫", "5 Star Oreo 🌟", "KitKat Dessert 🍰", "Munch Max 🥨", "Ferrero Rocher 💎", "Cadbury Gems 🌈"];
+
+function spinSlot() {
+    if(spins <= 0) return;
+    let btn = document.getElementById('spinBtn');
+    let slot = document.getElementById('slotNum');
+    btn.disabled = true;
+    
+    let count = 0;
+    let timer = setInterval(() => {
+        slot.innerText = Math.floor(Math.random() * 899 + 100);
+        count++;
+        if(count > 12) {
+            clearInterval(timer);
+            slot.innerText = "777";
+            spins--;
+            document.getElementById('spinCount').innerText = spins;
+            
+            let prize = chocolates[Math.floor(Math.random() * chocolates.length)];
+            cartData.prizes.push(prize);
+            document.getElementById('winMsg').innerText = "Winner! You got: " + prize;
+            
+            if(spins > 0) btn.disabled = false;
+            else {
+                btn.style.display = "none";
+                document.getElementById('finalNext').style.display = "inline-block";
+            }
+        }
+    }, 100);
+}
+
+/* CART SYSTEM */
+function showCart() {
+    let content = "--- 🛒 YOUR JOURNEY ---\n\n";
+    for (let key in cartData.responses) {
+        content += `${key}: ${cartData.responses[key]}\n`;
+    }
+    content += "\n--- 🍫 PRIZES WON ---\n";
+    content += cartData.prizes.length > 0 ? cartData.prizes.join("\n") : "None yet!";
+    
+    alert(content);
+}
+
+function shake(el){el.querySelector('.glass').classList.add('shake');setTimeout(()=>el.querySelector('.glass').classList.remove('shake'),400);}
+</script>
+</body>
+</html>
